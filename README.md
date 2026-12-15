@@ -17,6 +17,8 @@ npgot is a free local-first developer tool. Paste or upload an OpenAPI 3.x / Swa
 
 The input specification never leaves the browser. URL imports are fetched directly by the browser and therefore depend on the source allowing CORS.
 
+![npgot workbench analyzing the sample API](docs/preview.png)
+
 ## Workflow
 
 ```mermaid
