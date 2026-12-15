@@ -19,6 +19,8 @@ The input specification never leaves the browser. URL imports are fetched direct
 
 ![npgot workbench analyzing the sample API](docs/preview.png)
 
+[Live demo](https://abdihersii.github.io/npgot/)
+
 ## Workflow
 
 ```mermaid
