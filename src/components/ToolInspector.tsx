@@ -4,7 +4,6 @@ export function ToolInspector({ tool }: { tool: ToolCandidate | null }) {
   if (!tool) return <aside className="inspector empty">Select a tool to inspect its generated contract.</aside>;
   return (
     <aside className="inspector">
-      <div className="eyebrow">Tool contract</div>
       <h3>{tool.name}</h3>
       <p>{tool.description}</p>
       <dl>

@@ -17,7 +17,7 @@ export function ToolTable({ tools, selected, onSelect }: { tools: ToolCandidate[
         <tbody>
           {tools.map((tool) => (
             <tr key={tool.name} className={selected === tool.name ? 'selected' : ''} onClick={() => onSelect(tool)}>
-              <td><strong>{tool.name}</strong><span className="muted block">{tool.summary}</span></td>
+              <td><button type="button" className="tool-name" aria-pressed={selected === tool.name} onClick={(event) => { event.stopPropagation(); onSelect(tool); }}>{tool.name}</button><span className="muted block">{tool.summary}</span></td>
               <td><code>{tool.method.toUpperCase()} {tool.path}</code></td>
               <td><span className={`risk risk-${tool.risk}`}>{riskLabel[tool.risk]}</span></td>
               <td>{tool.score}</td>
