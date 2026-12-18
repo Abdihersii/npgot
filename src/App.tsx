@@ -67,28 +67,27 @@ export default function App() {
   return (
     <main>
       <header className="site-header">
-        <a className="brand" href="#">npgot<span>/</span></a>
-        <div className="header-meta">OpenAPI → MCP · runs in your browser</div>
-        <a className="github-link" href="https://github.com/Abdihersii/npgot" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <a className="brand" href="#">npgot</a>
+        <div className="header-meta">OpenAPI to MCP</div>
+        <a className="github-link" href="https://github.com/Abdihersii/npgot" target="_blank" rel="noreferrer">GitHub</a>
       </header>
 
       <section className="hero">
-        <div className="eyebrow">FREE · LOCAL-FIRST · NO API KEY</div>
-        <h1>Turn an API spec into<br />agent-ready MCP tools.</h1>
-        <p>npgot reads OpenAPI/Swagger, ranks useful actions, marks risky operations, and exports a runnable TypeScript MCP server.</p>
+        <h1>Generate an MCP server from OpenAPI</h1>
+        <p>Import an OpenAPI or Swagger specification, choose which operations to expose, and download a TypeScript server. No API key required.</p>
       </section>
 
       <section className="workbench">
         <div className="input-panel">
           <div className="panel-top"><strong>1. Load a spec</strong><button onClick={() => { setInput(petstoreSample); run(petstoreSample); }}>Use sample</button></div>
-          <div className="url-row"><input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com/openapi.json" /><button onClick={importUrl} disabled={loadingUrl}>{loadingUrl ? 'Loading…' : 'Import URL'}</button></div>
-          <textarea value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} />
+          <div className="url-row"><input aria-label="Specification URL" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://example.com/openapi.json" /><button onClick={importUrl} disabled={loadingUrl}>{loadingUrl ? 'Loading…' : 'Import URL'}</button></div>
+          <textarea aria-label="OpenAPI specification" value={input} onChange={(e) => setInput(e.target.value)} spellCheck={false} />
           <div className="actions"><label className="file-button">Upload file<input type="file" accept=".json,.yaml,.yml,text/yaml,application/json" onChange={(e) => onFile(e.target.files?.[0])} /></label><button className="primary" onClick={() => run()}>Analyze spec</button></div>
-          {error && <div className="error">{error}</div>}
+          {error && <div className="error" role="alert">{error}</div>}
         </div>
 
         <div className="output-panel">
-          <div className="panel-top"><strong>2. Curate actions</strong><div className="modes">{(['safe', 'balanced', 'exhaustive'] as CurationMode[]).map((value) => <button className={mode === value ? 'active' : ''} onClick={() => setMode(value)} key={value}>{value}</button>)}</div></div>
+          <div className="panel-top"><strong>2. Curate actions</strong><div className="modes">{(['safe', 'balanced', 'exhaustive'] as CurationMode[]).map((value) => <button aria-pressed={mode === value} className={mode === value ? 'active' : ''} onClick={() => setMode(value)} key={value}>{value}</button>)}</div></div>
           {!analysis ? <div className="empty-state">Load a spec to see ranked MCP tools.</div> : <>
             <div className="stats">
               <div><span>{analysis.endpointCount}</span><small>endpoints</small></div>
